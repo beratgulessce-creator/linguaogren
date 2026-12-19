@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINGUA — Akıllı Yabancı Dil Öğrenme Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .brand-logo-svg {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      padding: 2px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="mobile-header">
+      <button id="menuToggleBtn" class="icon-btn" aria-label="Menüyü Aç veya Kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="brand">
+        <svg class="brand-mark brand-logo-svg" viewBox="0 0 64 64" width="38" height="38" role="img" aria-label="LINGUA Logo">
+          <defs>
+            <linearGradient id="parrotGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#65D62E" />
+              <stop offset="100%" stop-color="#2FA82B" />
+            </linearGradient>
+            <linearGradient id="parrotBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFE654" />
+              <stop offset="100%" stop-color="#F7BD1E" />
+            </linearGradient>
+            <linearGradient id="bookBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4AB3FF" />
+              <stop offset="100%" stop-color="#1E78E8" />
+            </linearGradient>
+          </defs>
+          <path d="M22 49 L10 55 L15 47 L11 45 L22 44 Z" fill="#23966E" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M27 52 L24 59 C23.5 60.5 25.5 61.5 27 60 L29 56 L30 60 C31 61.5 33 60.5 32.5 59 L31 52 Z" fill="#F59E2D" stroke="#1E3548" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M38 52 L37 59 C36.5 60.5 38.5 61.5 40 60 L42 56 L43 60 C44 61.5 46 60.5 45.5 59 L43 52 Z" fill="#F59E2D" stroke="#1E3548" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M46 33 C55 26 59 29 57 38 C55 44 49 46 43 44 Z" fill="url(#parrotGreen)" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M48 36 C53 33 55 36 53 41 C51 44 47 44 45 42 Z" fill="#23966E" />
+          <ellipse cx="34" cy="34" rx="18" ry="20" fill="url(#parrotGreen)" stroke="#1E3548" stroke-width="2.6" />
+          <path d="M24 27 C24 22 44 22 44 27 C47 32 46 46 34 48 C22 46 21 32 24 27 Z" fill="url(#parrotBelly)" />
+          <path d="M29 37 C30.5 39.5 32.5 39.5 34 37.5 C35.5 39.5 37.5 39.5 39 37" fill="none" stroke="#E09412" stroke-width="2" stroke-linecap="round" />
+          <path d="M30 14 C29 8 34 7 37 12 C40 10 43 12 41 16 C37 17 32 17 30 14 Z" fill="url(#parrotGreen)" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+          <ellipse cx="22.5" cy="33" rx="3.5" ry="2.2" fill="#FF8E72" opacity="0.7" />
+          <ellipse cx="45.5" cy="33" rx="3.5" ry="2.2" fill="#FF8E72" opacity="0.7" />
+          <circle cx="27.5" cy="28.5" r="7.5" fill="#FFFFFF" fill-opacity="0.28" stroke="#D95B38" stroke-width="2.8" />
+          <circle cx="41.5" cy="28.5" r="7.5" fill="#FFFFFF" fill-opacity="0.28" stroke="#D95B38" stroke-width="2.8" />
+          <line x1="35" y1="28.5" x2="34" y2="28.5" stroke="#D95B38" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="20" y1="28" x2="14.5" y2="30.5" stroke="#D95B38" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="28" cy="28.8" r="3.4" fill="#172A3A" />
+          <circle cx="26.8" cy="27.5" r="1.3" fill="#FFFFFF" />
+          <circle cx="41" cy="28.8" r="3.4" fill="#172A3A" />
+          <circle cx="39.8" cy="27.5" r="1.3" fill="#FFFFFF" />
+          <path d="M31 32 C31 29.5 38 29.5 38 32 C38.5 35.5 36.5 38 34.5 38 C32.5 38 30.5 35.5 31 32 Z" fill="#F7A128" stroke="#1E3548" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M32.2 35 C33.5 37.5 35.8 37.5 36.8 35 C35.5 34.2 33.5 34.2 32.2 35 Z" fill="#C94A5A" />
+          <path d="M23 35 C15 36 14 44 21 47 C25 48.5 29 46.5 30 43 Z" fill="url(#parrotGreen)" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+          <g transform="rotate(-14 29 44)">
+            <rect x="22" y="36" width="14" height="17" rx="2.5" fill="url(#bookBlue)" stroke="#1E3548" stroke-width="2.2" />
+            <line x1="33.5" y1="37.5" x2="33.5" y2="51.5" stroke="#EAF4FF" stroke-width="2" />
+            <ellipse cx="28" cy="43.5" rx="3.4" ry="2.5" fill="#D8EEFF" />
+            <polygon points="29.5,45.5 31.5,47.2 30.8,45" fill="#D8EEFF" />
+          </g>
+        </svg>
+        <span class="brand-name">LINGUA</span>
+      </div>
+      <div id="mobileLangBadge" class="lang-pill">EN</div>
+    </header>
+
+    <aside id="sidebar" class="sidebar" aria-label="Ana Navigasyon">
+      <div class="sidebar-top">
+        <div class="brand">
+          <svg class="brand-mark brand-logo-svg" viewBox="0 0 64 64" width="38" height="38" role="img" aria-label="LINGUA Logo">
+            <defs>
+              <linearGradient id="parrotGreenSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#65D62E" />
+                <stop offset="100%" stop-color="#2FA82B" />
+              </linearGradient>
+              <linearGradient id="parrotBellySide" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFE654" />
+                <stop offset="100%" stop-color="#F7BD1E" />
+              </linearGradient>
+              <linearGradient id="bookBlueSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4AB3FF" />
+                <stop offset="100%" stop-color="#1E78E8" />
+              </linearGradient>
+            </defs>
+            <path d="M22 49 L10 55 L15 47 L11 45 L22 44 Z" fill="#23966E" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M27 52 L24 59 C23.5 60.5 25.5 61.5 27 60 L29 56 L30 60 C31 61.5 33 60.5 32.5 59 L31 52 Z" fill="#F59E2D" stroke="#1E3548" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M38 52 L37 59 C36.5 60.5 38.5 61.5 40 60 L42 56 L43 60 C44 61.5 46 60.5 45.5 59 L43 52 Z" fill="#F59E2D" stroke="#1E3548" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M46 33 C55 26 59 29 57 38 C55 44 49 46 43 44 Z" fill="url(#parrotGreenSide)" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M48 36 C53 33 55 36 53 41 C51 44 47 44 45 42 Z" fill="#23966E" />
+            <ellipse cx="34" cy="34" rx="18" ry="20" fill="url(#parrotGreenSide)" stroke="#1E3548" stroke-width="2.6" />
+            <path d="M24 27 C24 22 44 22 44 27 C47 32 46 46 34 48 C22 46 21 32 24 27 Z" fill="url(#parrotBellySide)" />
+            <path d="M29 37 C30.5 39.5 32.5 39.5 34 37.5 C35.5 39.5 37.5 39.5 39 37" fill="none" stroke="#E09412" stroke-width="2" stroke-linecap="round" />
+            <path d="M30 14 C29 8 34 7 37 12 C40 10 43 12 41 16 C37 17 32 17 30 14 Z" fill="url(#parrotGreenSide)" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+            <ellipse cx="22.5" cy="33" rx="3.5" ry="2.2" fill="#FF8E72" opacity="0.7" />
+            <ellipse cx="45.5" cy="33" rx="3.5" ry="2.2" fill="#FF8E72" opacity="0.7" />
+            <circle cx="27.5" cy="28.5" r="7.5" fill="#FFFFFF" fill-opacity="0.28" stroke="#D95B38" stroke-width="2.8" />
+            <circle cx="41.5" cy="28.5" r="7.5" fill="#FFFFFF" fill-opacity="0.28" stroke="#D95B38" stroke-width="2.8" />
+            <line x1="35" y1="28.5" x2="34" y2="28.5" stroke="#D95B38" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="20" y1="28" x2="14.5" y2="30.5" stroke="#D95B38" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="28" cy="28.8" r="3.4" fill="#172A3A" />
+            <circle cx="26.8" cy="27.5" r="1.3" fill="#FFFFFF" />
+            <circle cx="41" cy="28.8" r="3.4" fill="#172A3A" />
+            <circle cx="39.8" cy="27.5" r="1.3" fill="#FFFFFF" />
+            <path d="M31 32 C31 29.5 38 29.5 38 32 C38.5 35.5 36.5 38 34.5 38 C32.5 38 30.5 35.5 31 32 Z" fill="#F7A128" stroke="#1E3548" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M32.2 35 C33.5 37.5 35.8 37.5 36.8 35 C35.5 34.2 33.5 34.2 32.2 35 Z" fill="#C94A5A" />
+            <path d="M23 35 C15 36 14 44 21 47 C25 48.5 29 46.5 30 43 Z" fill="url(#parrotGreenSide)" stroke="#1E3548" stroke-width="2.4" stroke-linejoin="round" />
+            <g transform="rotate(-14 29 44)">
+              <rect x="22" y="36" width="14" height="17" rx="2.5" fill="url(#bookBlueSide)" stroke="#1E3548" stroke-width="2.2" />
+              <line x1="33.5" y1="37.5" x2="33.5" y2="51.5" stroke="#EAF4FF" stroke-width="2" />
+              <ellipse cx="28" cy="43.5" rx="3.4" ry="2.5" fill="#D8EEFF" />
+              <polygon points="29.5,45.5 31.5,47.2 30.8,45" fill="#D8EEFF" />
+            </g>
+          </svg>
+          <div>
+            <span class="brand-name">LINGUA</span>
+            <small class="brand-sub">Kelime & Hafıza Sistemi</small>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="mobile-close-btn" aria-label="Menüyü Kapat">✕</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span>◈</span><span>Ana Sayfa</span></button>
+        <button class="nav-item" data-view="languages"><span>🌐</span><span>Dil Seçimi</span></button>
+        <button class="nav-item" data-view="library"><span>▤</span><span>Kelime Öğrenme</span></button>
+        <button class="nav-item" data-view="flashcards"><span>❐</span><span>Kelime Kartları</span></button>
+        <button class="nav-item" data-view="quiz"><span>✓</span><span>Test ve Quiz</span></button>
+        <button class="nav-item" data-view="review"><span>↺</span><span>Tekrar Merkezi</span><span id="sidebarReviewCount" class="badge-count">0</span></button>
+        <button class="nav-item" data-view="stats"><span>◔</span><span>İstatistikler</span></button>
+        <button class="nav-item" data-view="settings"><span>⚙</span><span>Profil ve Ayarlar</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-box">
+          <span class="streak-label">Çalışma Serisi</span>
+          <strong id="sidebarStreak" class="streak-value">0 Gün</strong>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="backdrop" hidden></div>
+
+    <main class="main-content" id="mainContent" tabindex="-1">
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle" class="page-title">Hoş Geldin</h1>
+          <p id="pageSubtitle" class="page-subtitle">Günlük kelime hedefine odaklan ve kalıcı hafıza oluştur.</p>
+        </div>
+        <div class="topbar-controls">
+          <label for="globalLangSelect" class="sr-only">Aktif Öğrenme Dili</label>
+          <select id="globalLangSelect" class="select-control">
+            <option value="en">🇬🇧 İngilizce (500 Kelime)</option>
+            <option value="de">🇩🇪 Almanca (500 Kelime)</option>
+            <option value="fr">🇫🇷 Fransızca (500 Kelime)</option>
+            <option value="es">🇪🇸 İspanyolca (500 Kelime)</option>
+          </select>
+        </div>
+      </div>
+
+      <section id="view-dashboard" class="view active">
+        <div class="kpi-grid">
+          <article class="card kpi-card">
+            <span class="kpi-title">Günlük Öğrenme İlerlemesi</span>
+            <div class="kpi-main">
+              <strong id="dashDailyProgressText">0 / 10</strong>
+              <span id="dashDailyPercent" class="kpi-tag">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="dashDailyBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <small id="dashGoalNote" class="kpi-sub">Günlük hedef: 10 kelime</small>
+          </article>
+
+          <article class="card kpi-card">
+            <span class="kpi-title">Öğrenilen Toplam Kelime</span>
+            <div class="kpi-main">
+              <strong id="dashTotalLearned">0</strong>
+              <span class="kpi-tag gold">Aktif Dil</span>
+            </div>
+            <small id="dashRemainingNote" class="kpi-sub">Öğrenilmesi gereken: 500 kelime</small>
+          </article>
+
+          <article class="card kpi-card">
+            <span class="kpi-title">Günlük Çalışma Serisi</span>
+            <div class="kpi-main">
+              <strong id="dashStreak">0 Gün</strong>
+              <span class="kpi-tag sage">Tutarlılık</span>
+            </div>
+            <small class="kpi-sub">Her gün çalışarak serini koru.</small>
+          </article>
+
+          <article class="card kpi-card">
+            <span class="kpi-title">Tekrar Edilmesi Gerekenler</span>
+            <div class="kpi-main">
+              <strong id="dashDueCount">0</strong>
+              <span class="kpi-tag">Spaced Repetition</span>
+            </div>
+            <small class="kpi-sub">Zamanı gelen ve hatalı kelimeler</small>
+          </article>
+        </div>
+
+        <div class="card quick-actions-card">
+          <div class="card-header">
+            <h2>Hızlı Öğrenme ve Test Başlat</h2>
+            <span class="muted-text">Seçili dil için doğrudan başla</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-primary" data-goto="flashcards">Akıllı Kartlarla Çalış</button>
+            <button class="btn btn-secondary" data-goto="quiz">Karma Test Başlat</button>
+            <button class="btn btn-ghost" data-goto="library">Kelime Havuzunu İncele</button>
+            <button class="btn btn-ghost" data-goto="review">Tekrar Moduna Gir</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="card">
+            <div class="card-header">
+              <h3>Tekrar Edilmesi Gereken Kelimeler</h3>
+              <button class="link-btn" data-goto="review">Tümünü Gör →</button>
+            </div>
+            <ul id="dashDueList" class="mini-list">
+              <li class="empty-state">Henüz tekrar bekleyen kelime bulunmuyor.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Son Öğrenilen Kelimeler</h3>
+              <button class="link-btn" data-goto="library">Listeye Git →</button>
+            </div>
+            <ul id="dashRecentList" class="mini-list">
+              <li class="empty-state">Henüz öğrenilmiş kelime yok. Kartlarla çalışmaya başla.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-languages" class="view">
+        <div id="languageCardsGrid" class="lang-grid"></div>
+      </section>
+
+      <section id="view-library" class="view">
+        <div class="card filter-bar">
+          <input type="search" id="wordSearchInput" class="input-control" placeholder="Kelime, Türkçe anlam veya örnek cümle ara..." />
+          <select id="categoryFilterSelect" class="select-control">
+            <option value="all">Tüm Kategoriler</option>
+          </select>
+          <select id="statusFilterSelect" class="select-control">
+            <option value="all">Tüm Durumlar</option>
+            <option value="learned">Öğrenilenler</option>
+            <option value="unlearned">Öğrenilmemişler</option>
+          </select>
+        </div>
+
+        <div class="card bulk-bar">
+          <span id="libraryMetaBar" class="muted-text">0 kelime listeleniyor</span>
+          <div class="action-buttons">
+            <button id="selectFilteredBtn" class="btn btn-ghost">Listelenenleri Seç</button>
+            <button id="markSelectedLearnedBtn" class="btn btn-primary">Seçilenleri Öğrenildi İşaretle</button>
+            <button id="studySelectedFlashcardsBtn" class="btn btn-secondary">Seçilenlerle Kart Çalış</button>
+          </div>
+        </div>
+
+        <div id="wordListContainer" class="word-list"></div>
+      </section>
+
+      <section id="view-flashcards" class="view">
+        <div class="card">
+          <div id="flashcardStage"></div>
+        </div>
+      </section>
+
+      <section id="view-quiz" class="view">
+        <div class="card">
+          <div id="quizStage"></div>
+        </div>
+      </section>
+
+      <section id="view-review" class="view">
+        <div class="card">
+          <div id="reviewStage"></div>
+        </div>
+      </section>
+
+      <section id="view-stats" class="view">
+        <div class="card">
+          <h2>Çalışma Analizi ve İstatistikler</h2>
+          <div class="chart-wrap">
+            <canvas id="weeklyChartCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="card settings-card">
+          <h2>Öğrenme Hedefleri ve Veri Yönetimi</h2>
+          <div class="form-group">
+            <label for="dailyGoalSelect">Günlük Yeni Kelime Hedefi</label>
+            <select id="dailyGoalSelect" class="select-control">
+              <option value="5">Günlük 5 Kelime (Hafif Tempo)</option>
+              <option value="10">Günlük 10 Kelime (Dengeli Tempo)</option>
+              <option value="20">Günlük 20 Kelime (Yoğun Tempo)</option>
+              <option value="30">Günlük 30 Kelime (Hızlı Gelişim)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="userNameInput">Görünecek İsim</label>
+            <input type="text" id="userNameInput" class="input-control" maxlength="30" placeholder="Örn. Şirvan" />
+          </div>
+          <div class="action-buttons">
+            <button id="saveSettingsBtn" class="btn btn-primary">Ayarları Kaydet</button>
+            <button id="resetProgressBtn" class="btn btn-danger">Tüm İlerlemeyi Sıfırla</button>
+          </div>
+          <p id="settingsFeedback" class="feedback-msg" role="status"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/words-registry.js"></script>
+  <script src="js/words-en.js"></script>
+  <script src="js/words-de.js"></script>
+  <script src="js/words-fr.js"></script>
+  <script src="js/words-es.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/srs-speech.js"></script>
+  <script src="js/flashcards-quiz.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
